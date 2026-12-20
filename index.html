@@ -10,10 +10,10 @@
 <style>
   *{box-sizing:border-box;-webkit-touch-callout:none}
   html,body{width:100%;max-width:100vw;overflow-x:hidden;margin:0;padding:0;background:#0f172a;color:#f8fafc;font-family:sans-serif;display:flex;flex-direction:column;height:100dvh}
-  header{background:#1e1b4b;padding:6px 8px;font-weight:bold;font-size:14px;color:#a5b4fc;border-bottom:1px solid #312e81;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;gap:4px;width:100%}
+  header{background:#1e1b4b;padding:6px 8px;font-weight:bold;font-size:13px;color:#a5b4fc;border-bottom:1px solid #312e81;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;gap:4px;width:100%}
   .k{display:flex;align-items:center;gap:4px;min-width:0}
-  select,.ib{background:#312e81;color:#fff;border:1px solid #4338ca;padding:4px 6px;border-radius:8px;font-size:11px;outline:none}
-  .puanRozet{background:#4f46e5;color:#fff;padding:3px 7px;border-radius:8px;font-size:11px;font-weight:bold;white-space:nowrap}
+  select,.ib{background:#312e81;color:#fff;border:1px solid #4338ca;padding:4px 5px;border-radius:8px;font-size:11px;outline:none}
+  .puanRozet{background:#4f46e5;color:#fff;padding:3px 6px;border-radius:8px;font-size:11px;font-weight:bold;white-space:nowrap}
   #canliSaat{font-size:10px;color:#c7d2fe;background:#0f172a;padding:2px 5px;border-radius:6px;font-family:monospace;white-space:nowrap}
   #modBar{display:flex;background:#1e293b;padding:5px;gap:4px;border-bottom:1px solid #334155;flex-shrink:0;overflow-x:auto}
   .modBtn{flex:1;background:#0f172a;color:#cbd5e1;border:1px solid #334155;padding:6px 4px;border-radius:8px;font-size:11px;font-weight:bold;white-space:nowrap;text-align:center}
@@ -35,26 +35,37 @@
   #kamModal{flex-direction:column;justify-content:center;align-items:center;padding:15px;z-index:95}
   .menuIc{width:280px;max-width:85vw;height:100%;background:#1e1b4b;border-right:1px solid #312e81;padding:12px;display:flex;flex-direction:column;gap:8px}
   .kartItem{background:#0f172a;padding:8px 10px;border-radius:10px;font-size:12px;border:1px solid #312e81}
-  #sesModal{display:none;position:fixed;inset:0;background:radial-gradient(circle,#312e81 0%,#0f172a 75%);z-index:99;flex-direction:column;justify-content:space-between;align-items:center;padding:55px 20px;text-align:center}
-  .kure{width:155px;height:155px;border-radius:50%;background:#4f46e5;display:flex;align-items:center;justify-content:center;font-size:56px;box-shadow:0 0 40px rgba(99,102,241,0.6);transition:0.25s}
-  .dinliyor{background:#0284c7;box-shadow:0 0 50px rgba(2,132,199,0.85);transform:scale(1.08)}
-  .konusuyor{background:#10b981;box-shadow:0 0 55px rgba(16,185,129,0.95);transform:scale(1.12)}
-  .kapat{background:#dc2626;color:#fff;border:none;padding:15px 42px;border-radius:30px;font-size:17px;font-weight:bold}
+  #sesModal{display:none;position:fixed;inset:0;background:radial-gradient(circle,#1e1b4b 0%,#090d16 85%);z-index:99;flex-direction:column;justify-content:space-between;align-items:center;padding:25px 15px;text-align:center}
+  .portreKutu{position:relative;width:210px;height:210px;border-radius:50%;padding:5px;background:linear-gradient(135deg,#6366f1,#ec4899);box-shadow:0 0 35px rgba(99,102,241,0.5);transition:transform 0.15s ease-out}
+  .portreKutu img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #0f172a}
+  .konusmaEfekt{animation:nefes 0.45s infinite alternate;box-shadow:0 0 60px rgba(16,185,129,0.9)}
+  .dinlemeEfekt{box-shadow:0 0 55px rgba(59,130,246,0.95);transform:scale(1.04)}
+  @keyframes nefes{from{transform:scale(1)}to{transform:scale(1.06)}}
+  #altyaziPanel{width:100%;max-width:440px;background:rgba(15,23,42,0.92);border:1px solid #4338ca;border-radius:16px;padding:12px 14px;min-height:95px;max-height:175px;overflow-y:auto;text-align:left;font-size:14px;line-height:1.5;color:#f8fafc;box-shadow:0 8px 25px rgba(0,0,0,0.6)}
+  .kapat{background:#dc2626;color:#fff;border:none;padding:13px 38px;border-radius:30px;font-size:16px;font-weight:bold}
 </style>
 </head>
 <body>
 <header>
-  <div class="k"><button class="ib" onclick="kartMenuAc()">📚</button><img src="/icon.svg" style="width:20px;height:20px"><span>BİLGE</span><span id="canliSaat">--:--:--</span></div>
+  <div class="k"><button class="ib" onclick="kartMenuAc()">📚</button><span id="canliSaat">--:--:--</span><span class="puanRozet" id="puanGoster">🏆 0 P</span></div>
   <div class="k">
-    <span class="puanRozet" id="puanGoster">🏆 0 P</span>
-    <select id="seviyeSec"><option value="Başlangıç">Başlangıç</option><option value="Orta" selected>Orta</option><option value="İleri">İleri</option></select>
-    <select id="sesSec"><option value="tr-TR-EmelNeural">Asena Hoca</option><option value="tr-TR-AhmetNeural">Alparslan Hoca</option></select>
+    <select id="dilSec" onchange="dilDegisti()">
+      <option value="İngilizce" selected>🇬🇧 İngilizce</option>
+      <option value="Türkçe">🇹🇷 Türkçe</option>
+      <option value="Almanca">🇩🇪 Almanca</option>
+      <option value="Arapça">🇸🇦 Arapça</option>
+      <option value="Rusça">🇷🇺 Rusça</option>
+      <option value="Fransızca">🇫🇷 Fransızca</option>
+      <option value="İspanyolca">🇪🇸 İspanyolca</option>
+    </select>
+    <select id="seviyeSec"><option value="Başlangıç" selected>Başlangıç</option><option value="Orta">Orta</option><option value="İleri">İleri</option></select>
+    <select id="cinsiyetSec" onchange="hocaGuncelle()"><option value="kadin" selected>👩‍🏫 Asena</option><option value="erkek">👨‍🏫 Alparslan</option></select>
     <button class="ib" style="background:#059669" onclick="sesAc()">📞</button>
   </div>
 </header>
 <div id="modBar">
-  <button class="modBtn aktifMod" id="m_konu" onclick="modSec('konu')">🎓 Konu</button>
-  <button class="modBtn" id="m_dil" onclick="modSec('dil')">🗣️ Dil Pratiği</button>
+  <button class="modBtn aktifMod" id="m_dil" onclick="modSec('dil')">🗣️ Dil Pratiği</button>
+  <button class="modBtn" id="m_konu" onclick="modSec('konu')">🎓 Konu</button>
   <button class="modBtn" id="m_soru" onclick="modSec('soru')">📸 Soru Çöz</button>
   <button class="modBtn" id="m_sinav" onclick="modSec('sinav')">📝 Sözlü Sınav</button>
 </div>
@@ -64,13 +75,13 @@
       <span style="font-weight:bold;color:#a5b4fc;font-size:15px">📚 Çalışma Kartlarım</span>
       <button class="btn" style="padding:5px 10px;font-size:12px" onclick="manuelKartEkle()">+ Kart Ekle</button>
     </div>
-    <div style="font-size:11px;color:#94a3b8">Ders sırasında öğrenilen önemli kurallar ve kelimeler otomatik buraya eklenir.</div>
+    <div style="font-size:11px;color:#94a3b8">Öğrenilen yeni kelimeler ve kurallar otomatik buraya kaydedilir.</div>
     <div id="kartListe" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px"></div>
     <button class="btn" style="background:#334155" onclick="sohbetTemizle()">🗑️ Ekranı Temizle</button>
   </div>
 </div>
 <div id="kamModal">
-  <div style="color:#a5b4fc;font-weight:bold;margin-bottom:8px">Soruyu veya Defteri Çek</div>
+  <div style="color:#a5b4fc;font-weight:bold;margin-bottom:8px">Soruyu veya Metni Çek</div>
   <video id="kamVideo" autoplay playsinline style="max-width:100%;max-height:65vh;border:2px solid #818cf8;border-radius:12px;background:#000"></video>
   <div class="k" style="margin-top:12px;gap:12px">
     <button class="btn" onclick="fotoCek()">📸 Fotoğraf Çek</button>
@@ -87,17 +98,53 @@
   <button class="btn ek" onclick="kameraAc()">📷</button>
   <button class="btn ek" onclick="document.getElementById('dInp').click()">📎</button>
   <button class="btn mic" id="micBtn" onclick="tekDinle()">🎤</button>
-  <input type="text" id="m" placeholder="Sorunu veya cevabını yaz..." onkeypress="if(event.key==='Enter') gonder(false)">
+  <input type="text" id="m" placeholder="Yaz veya mikrofonla konuş..." onkeypress="if(event.key==='Enter') gonder(false)">
   <button class="btn" onclick="gonder(false)">Gönder</button>
 </div>
 <div id="sesModal">
-  <div><div style="font-size:24px;font-weight:bold;color:#a5b4fc" id="sesKim">Asena Hoca</div><div style="font-size:13px;color:#94a3b8;margin-top:4px">Canlı Sesli Ders & Dil Pratiği</div></div>
-  <div><div class="kure" id="sesKure">🎙️</div><div id="sesDurum" style="margin-top:26px;font-size:18px;font-weight:bold">Seni Dinliyorum...</div><div id="sesAlt" style="margin-top:12px;font-size:14px;color:#e2e8f0;max-width:300px;min-height:42px"></div></div>
+  <div>
+    <div style="font-size:20px;font-weight:bold;color:#a5b4fc" id="sesKim">Asena Hoca</div>
+    <div style="font-size:12px;color:#94a3b8;margin-top:2px" id="sesDilBilgi">🇬🇧 İngilizce • Başlangıç Seviyesi</div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:center">
+    <div class="portreKutu" id="hocaCerceve">
+      <img id="hocaFoto" src="" alt="Öğretmen">
+    </div>
+    <div id="sesDurum" style="margin-top:14px;font-size:15px;font-weight:bold;color:#34d399">Seni Dinliyorum...</div>
+  </div>
+  <div id="altyaziPanel">
+    <div style="font-size:11px;color:#818cf8;font-weight:bold;margin-bottom:4px">📝 Canlı Yazım & Çeviri:</div>
+    <div id="sesAlt">Merhaba! Konuşmaya başlayabilirsin...</div>
+  </div>
   <button class="kapat" onclick="sesKapat()">✖ Dersi Bitir</button>
 </div>
 <audio id="oyn"></audio>
 <script>
-let dosya=null,aktifMod="konu",gecmisListe=[],canli=false,isleniyor=false,konusuyor=false,kamStream=null,rec=null;
+let dosya=null,aktifMod="dil",gecmisListe=[],canli=false,isleniyor=false,konusuyor=false,kamStream=null,rec=null;
+
+const HOCA_PORTRELER={
+  kadin:"https://unsplash.com",
+  erkek:"https://unsplash.com"
+};
+
+const DIL_KODLARI={
+  "Türkçe":"tr-TR",
+  "İngilizce":"en-US",
+  "Almanca":"de-DE",
+  "Arapça":"ar-SA",
+  "Rusça":"ru-RU",
+  "Fransızca":"fr-FR",
+  "İspanyolca":"es-ES"
+};
+
+function hocaGuncelle(){
+  let c=document.getElementById("cinsiyetSec").value;
+  document.getElementById("hocaFoto").src=HOCA_PORTRELER[c];
+  document.getElementById("sesKim").innerText=(c==="kadin")?"Asena Hoca":"Alparslan Hoca";
+  let dil=document.getElementById("dilSec").value,sev=document.getElementById("seviyeSec").value;
+  document.getElementById("sesDilBilgi").innerText=dil+" • "+sev+" Seviyesi";
+}
+hocaGuncelle();
 
 function saatGuncelle(){
   try{
@@ -107,16 +154,22 @@ function saatGuncelle(){
 }
 setInterval(saatGuncelle,1000);saatGuncelle();
 
+function dilDegisti(){
+  hocaGuncelle();
+  let dil=document.getElementById("dilSec").value;
+  balonEkle("a","🌍 Hedef dil **" + dil + "** olarak ayarlandı. Başlangıç seviyesinde günlük kalıplarla pratik yapmaya hazırız!","");
+}
+
 const MOD_ACIKLAMA={
-  konu:"🎓 **Konu Anlatımı Modu:** Öğrenmek istediğin konuyu yaz veya söyle; sıfırdan örneklerle anlatayım.",
-  dil:"🗣️ **Dil Pratiği Modu:** İngilizce (veya istediğin dilde) konuşmaya başla; hatalarını düzeltip sohbeti ilerleteyim.",
+  dil:"🗣️ **Dil Pratiği Modu:** Seçtiğin dilde günlük kalıplar, rol yapma diyalogları ve telaffuz düzeltmeleriyle pratik yapalım.",
+  konu:"🎓 **Konu Anlatımı Modu:** Öğrenmek istediğin herhangi bir konuyu yaz veya söyle; sıfırdan örneklerle anlatayım.",
   soru:"📸 **Soru Çözümü Modu:** Sorunun fotoğrafını çek (📷) veya yaz; adım adım çözüm mantığını öğreteyim.",
-  sinav:"📝 **Sözlü Sınav Modu:** Hangi dersten veya konudan sınav olmak istediğini yaz; sana sorular sorup puanlayayım!"
+  sinav:"📝 **Sözlü Sınav Modu:** Seçtiğin dilde veya konuda sana sorular sorup cevaplarını puanlayayım!"
 };
 
 function modSec(m){
   aktifMod=m;
-  ["konu","dil","soru","sinav"].forEach(x=>document.getElementById("m_"+x).className="modBtn"+(x===m?" aktifMod":""));
+  ["dil","konu","soru","sinav"].forEach(x=>document.getElementById("m_"+x).className="modBtn"+(x===m?" aktifMod":""));
   balonEkle("a",MOD_ACIKLAMA[m],"");
 }
 
@@ -137,8 +190,8 @@ verileriYukle();
 
 function kartMenuAc(){verileriYukle();document.getElementById("yanMenu").style.display="block";}
 async function manuelKartEkle(){
-  let b=prompt("Kart Başlığı (Örn: İngilizce Kelime / Matematik Formülü):");if(!b)return;
-  let ic=prompt("Açıklaması veya Anlamı:");if(!ic)return;
+  let b=prompt("Kart Başlığı (Kelime veya Kural):");if(!b)return;
+  let ic=prompt("Anlamı ve Örnek Cümle:");if(!ic)return;
   await fetch("/kart_ekle",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({baslik:b,icerik:ic})});
   verileriYukle();
 }
@@ -148,7 +201,7 @@ async function kartSil(idx){
 }
 function sohbetTemizle(){
   gecmisListe=[];
-  document.getElementById("chat").innerHTML='<div class="msg a">Merhaba! Ben <b>BİLGE</b>, kişisel yapay zeka öğretmenin. Bugün hangi konuyu öğrenmek veya pratik yapmak istersin?</div>';
+  document.getElementById("chat").innerHTML='<div class="msg a">Merhaba! Ben <b>BİLGE</b>. 7 dilde konuşma pratiği, konu anlatımı ve soru çözümü için hazırım. Sağ üstteki 📞 tuşuyla canlı görüntülü-sesli derse geçebilirsin!</div>';
   document.getElementById("yanMenu").style.display="none";
 }
 sohbetTemizle();
@@ -174,6 +227,10 @@ function fotoCek(){
   document.getElementById("dBilgi").innerText="Soru Fotoğrafı";document.getElementById("oniz").style.display="flex";
   kameraKapat();
 }
+HOCA_PORTRELER.kadin="https://unsplash.com";
+HOCA_PORTRELER.erkek="https://unsplash.com";
+hocaGuncelle();
+
 function dSec(id){
   let i=document.getElementById(id);if(!i.files.length)return;let f=i.files[0],r=new FileReader();
   if(f.type.startsWith("image/")){r.onload=e=>{dosya={ad:f.name,tur:f.type,veri:e.target.result.split(",")[1],tam:e.target.result};document.getElementById("onizImg").src=e.target.result;document.getElementById("onizImg").style.display="block";document.getElementById("dBilgi").innerText=f.name;document.getElementById("oniz").style.display="flex";};r.readAsDataURL(f);}
@@ -183,14 +240,14 @@ function dIptal(){dosya=null;document.getElementById("dInp").value="";document.g
 function sesDurdur(){let a=document.getElementById("oyn");if(!a.paused){a.pause();a.currentTime=0;}}
 
 function sesAc(){
-  canli=true;let s=document.getElementById("sesSec");
-  document.getElementById("sesKim").innerText=s.options[s.selectedIndex].text;
+  canli=true;hocaGuncelle();
   document.getElementById("sesModal").style.display="flex";
-  document.getElementById("sesAlt").innerText="";
+  document.getElementById("sesAlt").innerText="Merhaba! Dinliyorum, konuşmaya başlayabilirsin...";
   canliDinle();
 }
 function sesKapat(){
   canli=false;konusuyor=false;if(rec){try{rec.abort();}catch(e){}}sesDurdur();
+  document.getElementById("hocaCerceve").className="portreKutu";
   document.getElementById("sesModal").style.display="none";
 }
 function canliDinle(){
@@ -198,15 +255,16 @@ function canliDinle(){
   let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){document.getElementById("sesDurum").innerText="Ses motoru desteklenmiyor";return;}
   if(rec){try{rec.abort();}catch(e){}}
-  let r=new SR();rec=r;r.lang=(aktifMod==="dil")?"en-US":"tr-TR";r.interimResults=true;r.continuous=false;
+  let dil=document.getElementById("dilSec").value;
+  let r=new SR();rec=r;r.lang=(aktifMod==="dil")?(DIL_KODLARI[dil]||"en-US"):"tr-TR";r.interimResults=true;r.continuous=false;
   let yakalanan="";
   document.getElementById("sesDurum").innerText="Seni Dinliyorum...";
-  document.getElementById("sesKure").className="kure dinliyor";
+  document.getElementById("hocaCerceve").className="portreKutu dinlemeEfekt";
   r.onresult=e=>{
     if(konusuyor)return;
     let parca="";for(let i=0;i<e.results.length;i++)parca+=e.results[i][0].transcript;
     yakalanan=parca.trim();
-    if(canli&&yakalanan)document.getElementById("sesAlt").innerText=yakalanan;
+    if(canli&&yakalanan)document.getElementById("sesAlt").innerText="🗣️ Sen: "+yakalanan;
   };
   r.onerror=()=>{if(canli&&!konusuyor&&!isleniyor)setTimeout(canliDinle,500);};
   r.onend=()=>{
@@ -219,22 +277,32 @@ function tekDinle(){
   let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){alert("Ses tanıma desteklenmiyor.");return;}
   let btn=document.getElementById("micBtn"),inp=document.getElementById("m");
-  let r=new SR();r.lang=(aktifMod==="dil")?"en-US":"tr-TR";r.interimResults=true;r.continuous=false;
+  let dil=document.getElementById("dilSec").value;
+  let r=new SR();r.lang=(aktifMod==="dil")?(DIL_KODLARI[dil]||"en-US"):"tr-TR";r.interimResults=true;r.continuous=false;
   let son="";
   btn.style.background="#dc2626";inp.placeholder="Dinleniyor, konuşun...";
   r.onresult=e=>{son=Array.from(e.results).map(x=>x[0].transcript).join("").trim();inp.value=son;};
-  r.onerror=()=>{btn.style.background="#0284c7";inp.placeholder="Sorunu veya cevabını yaz...";};
-  r.onend=()=>{btn.style.background="#0284c7";inp.placeholder="Sorunu veya cevabını yaz...";if(son){inp.value=son;gonder(true);}};
+  r.onerror=()=>{btn.style.background="#0284c7";inp.placeholder="Yaz veya mikrofonla konuş...";};
+  r.onend=()=>{btn.style.background="#0284c7";inp.placeholder="Yaz veya mikrofonla konuş...";if(son){inp.value=son;gonder(true);}};
   try{r.start();}catch(e){btn.style.background="#0284c7";}
 }
 async function sesOku(t){
   sesDurdur();konusuyor=true;if(rec){try{rec.abort();}catch(e){}}
-  let s=(aktifMod==="dil")?"en-US-JennyNeural":document.getElementById("sesSec").value;
-  if(canli){document.getElementById("sesDurum").innerText="Hoca Anlatıyor...";document.getElementById("sesKure").className="kure konusuyor";document.getElementById("sesAlt").innerText=t;}
+  let dil=(aktifMod==="dil")?document.getElementById("dilSec").value:"Türkçe";
+  let cinsiyet=document.getElementById("cinsiyetSec").value;
+  if(canli){
+    document.getElementById("sesDurum").innerText="Hoca Konuşuyor...";
+    document.getElementById("hocaCerceve").className="portreKutu konusmaEfekt";
+    document.getElementById("sesAlt").innerHTML=bicimle(t);
+  }
   try{
-    let res=await fetch("/ses",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({metin:t,ses:s,hiz:"+0%"})});
+    let res=await fetch("/ses",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({metin:t,dil:dil,cinsiyet:cinsiyet,hiz:"+0%"})});
     let b=await res.blob(),a=document.getElementById("oyn");a.src=URL.createObjectURL(b);
-    a.onended=()=>{konusuyor=false;if(canli)setTimeout(()=>{if(canli&&!konusuyor)canliDinle();},300);};
+    a.onended=()=>{
+      konusuyor=false;
+      document.getElementById("hocaCerceve").className="portreKutu";
+      if(canli)setTimeout(()=>{if(canli&&!konusuyor)canliDinle();},300);
+    };
     a.play();
   }catch(e){konusuyor=false;if(canli)canliDinle();}
 }
@@ -259,9 +327,10 @@ async function gonder(sesliMi){
   let tamUrl=dosya&&dosya.tam?dosya.tam:null;
   balonEkle("u",istek||(dosya?dosya.ad:""),"",tamUrl);
   gecmisListe.push("Öğrenci: "+(istek||dosya.ad));
-  let body={istek:istek,mod:aktifMod,seviye:document.getElementById("seviyeSec").value,dosya_verisi:dosya?dosya.veri:null,dosya_turu:dosya?dosya.tur:null,gecmis:gecmisListe.slice(-6).join("\n")};
+  let dil=document.getElementById("dilSec").value;
+  let body={istek:istek,mod:aktifMod,dil:dil,seviye:document.getElementById("seviyeSec").value,dosya_verisi:dosya?dosya.veri:null,dosya_turu:dosya?dosya.tur:null,gecmis:gecmisListe.slice(-6).join("\n")};
   dIptal();
-  if(canli)document.getElementById("sesDurum").innerText="Hoca Değerlendiriyor...";
+  if(canli)document.getElementById("sesDurum").innerText="Hoca Hazırlanıyor...";
   try{
     let r=await fetch("/sor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     let d=await r.json();

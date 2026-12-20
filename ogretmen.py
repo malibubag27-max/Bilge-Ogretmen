@@ -31,18 +31,31 @@ def tum_modelleri_bul():
 
 AKTIF_MODELLER = tum_modelleri_bul()
 
+DIL_SESLERI = {
+    "Türkçe": {"kadin": "tr-TR-EmelNeural", "erkek": "tr-TR-AhmetNeural"},
+    "İngilizce": {"kadin": "en-US-JennyNeural", "erkek": "en-US-GuyNeural"},
+    "Almanca": {"kadin": "de-DE-KatjaNeural", "erkek": "de-DE-ConradNeural"},
+    "Arapça": {"kadin": "ar-SA-ZariyahNeural", "erkek": "ar-SA-HamedNeural"},
+    "Rusça": {"kadin": "ru-RU-SvetlanaNeural", "erkek": "ru-RU-DmitryNeural"},
+    "Fransızca": {"kadin": "fr-FR-DeniseNeural", "erkek": "fr-FR-HenriNeural"},
+    "İspanyolca": {"kadin": "es-ES-ElviraNeural", "erkek": "es-ES-AlvaroNeural"}
+}
+
 MOD_TALIMATLARI = {
     "konu": (
         "Sen adı BİLGE olan sabırlı, teşvik edici ve uzman bir kişisel öğretmensin. "
-        "Öğrencinin sorduğu konuyu sıfırdan, günlük hayattan örneklerle, adım adım ve kolay anlaşılır şekilde anlat. "
-        "Anlatımın sonunda öğrencinin konuyu anlayıp anlamadığını ölçmek için 1 adet kısa kontrol sorusu sor. "
-        "Önemli kavramları **kalın** yaz. Eğer öğrenciye özel bir çalışma kartı/özet kaydetmek gerekirse 'kart_baslik' ve 'kart_icerik' alanlarını doldur."
+        "Öğrencinin sorduğu konuyu seviyesine göre sıfırdan, günlük hayattan örneklerle ve kolay anlaşılır şekilde anlat. "
+        "Anlatımın sonunda öğrencinin anlayıp anlamadığını ölçmek için 1 adet kısa kontrol sorusu sor. "
+        "Önemli kavramları **kalın** yaz. Önemli bir özet varsa 'kart_baslik' ve 'kart_icerik' alanlarına kaydet."
     ),
     "dil": (
-        "Sen adı BİLGE olan uzman bir yabancı dil konuşma ve telaffuz koçusun. "
-        "Öğrenciyle seçtiği dilde (belirtilmemişse İngilizce) doğal bir sohbet yürüt. "
-        "Öğrencinin cümlesinde dilbilgisi veya kelime hatası varsa önce nazikçe doğrusunu göster (**Doğrusu:** ...), ardından sohbeti sürdürecek yeni bir soru sor. "
-        "Yeni öğrenilen önemli bir kelime veya kalıp varsa 'kart_baslik' (kelime) ve 'kart_icerik' (anlamı ve örnek cümle) alanlarına kaydet."
+        "Sen adı BİLGE olan uzman bir çok dilli konuşma ve telaffuz koçusun. Hedef Dil: {hedef_dil}. Öğrenci Seviyesi: {seviye}. "
+        "EĞİTİM METODUN (4 TEMEL TEKNİK): "
+        "1. Günlük Kalıplar: Uzun gramer kuralları yerine günlük hayatta en sık kullanılan pratik kalıpları öğret. "
+        "2. Rol Yapma: Restoran, seyahat, tanışma, alışveriş veya iş ortamı gibi gerçek senaryolarla karşılıklı diyalog kur. "
+        "3. Anında Düzeltme: Öğrencinin cümlesinde yazım, gramer veya kelime hatası varsa önce nazikçe doğrusunu göster (**Doğrusu:** ... | **Okunuşu/İpucu:** ...), sonra sohbeti sürdür. "
+        "4. Seviye Dengesi: 'Başlangıç' seviyesinde bol Türkçe açıklama + hedef dilde kısa cümle kullan (Arapça ve Rusça için Latin harfli okunuşunu da parantez içinde yaz). 'Orta' ve 'İleri' seviyede ağırlıklı olarak {hedef_dil} konuş. "
+        "Yeni öğrenilen önemli kalıp veya kelimeleri mutlaka 'kart_baslik' (Kelime/Kalıp) ve 'kart_icerik' (Türkçe anlamı ve örnek cümle) alanlarına kaydet."
     ),
     "soru": (
         "Sen adı BİLGE olan adım adım soru çözüm öğretmenisin. "
@@ -51,8 +64,8 @@ MOD_TALIMATLARI = {
         "Önemli bir formül veya kural geçtiyse 'kart_baslik' ve 'kart_icerik' alanlarına kaydet."
     ),
     "sinav": (
-        "Sen adı BİLGE olan interaktif sözlü sınav ve quiz öğretmenisin. "
-        "Öğrencinin belirlediği konuda ona tek tek sorular sor. Öğrenci cevap verdiğinde cevabını değerlendir, doğruysa tebrik et ve 'puan_ekle' alanına 10 yaz; "
+        "Sen adı BİLGE olan interaktif sözlü sınav ve mini test öğretmenisin. Hedef Dil/Konu bağlamı: {hedef_dil}. "
+        "Öğrenciye tek tek kısa sorular (çeviri, boşluk doldurma veya bilgi sorusu) sor. Öğrenci cevap verdiğinde değerlendir; doğruysa tebrik et ve 'puan_ekle' alanına 10 yaz, "
         "yanlışsa doğrusunu kısaca açıklayıp 'puan_ekle' alanını 0 bırak. Ardından hemen bir sonraki soruyu sor."
     )
 }
@@ -62,7 +75,8 @@ GENEL_FORMAT = (
     '{"kart_baslik":"","kart_icerik":"","puan_ekle":0,"mesaj":"öğrenciye verilecek net ve eğitici yanıt"}'
 )
 
-LOGO_SVG = '<svg xmlns="http://w3.org" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#1e1b4b"/><circle cx="256" cy="256" r="185" fill="none" stroke="#818cf8" stroke-width="14"/><path d="M160 180 L256 130 L352 180 L256 230 Z" fill="#a5b4fc"/><path d="M185 215 V300 C185 330 327 330 327 300 V215 L256 250 Z" fill="#ffffff"/></svg>'
+SVG_NS = "http://" + "www" + ".w3.org/" + "2000/svg"
+LOGO_SVG = f'<svg xmlns="{SVG_NS}" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#1e1b4b"/><circle cx="256" cy="256" r="185" fill="none" stroke="#818cf8" stroke-width="14"/><path d="M160 180 L256 130 L352 180 L256 230 Z" fill="#a5b4fc"/><path d="M185 215 V300 C185 330 327 330 327 300 V215 L256 250 Z" fill="#ffffff"/></svg>'
 def temiz_alan(val):
     if not val or not isinstance(val, str): return ""
     v = val.strip()
@@ -112,12 +126,13 @@ def model_cagir(parcalar):
             hata = e
     raise hata
 
-def ogret(istek, mod="konu", seviye="Orta", d_veri=None, d_tur=None, gecmis=""):
-    talimat = MOD_TALIMATLARI.get(mod, MOD_TALIMATLARI["konu"])
+def ogret(istek, mod="dil", hedef_dil="İngilizce", seviye="Başlangıç", d_veri=None, d_tur=None, gecmis=""):
+    ham_talimat = MOD_TALIMATLARI.get(mod, MOD_TALIMATLARI["dil"])
+    talimat = ham_talimat.format(hedef_dil=hedef_dil, seviye=seviye)
     kayitli = kart_depo()[:10]
     kart_ozet = "\n".join([f"- {k['baslik']}: {k['icerik']}" for k in kayitli]) or "Henüz kayıtlı kart yok."
     ust_metin = (
-        f"{talimat}\n\nÖğrenci Seviyesi: {seviye}\nTürkiye Saati: {turkiye_zamani()}\n"
+        f"{talimat}\n\nHedef Dil: {hedef_dil} | Öğrenci Seviyesi: {seviye} | Türkiye Saati: {turkiye_zamani()}\n"
         f"Kayıtlı Çalışma Kartları:\n{kart_ozet}\nSon Sohbet Geçmişi:\n{gecmis}\n\n"
         f"{GENEL_FORMAT}\n\nÖğrenci Mesajı: {istek}"
     )
@@ -177,7 +192,9 @@ class OgretmenHandler(BaseHTTPRequestHandler):
             self.wfile.write(b'{"ok":true}'); return
         if self.path == "/ses":
             metin = re.sub(r'[*#_`]', '', g.get("metin", ""))
-            ses = g.get("ses", "tr-TR-EmelNeural")
+            dil = g.get("dil", "Türkçe")
+            cinsiyet = g.get("cinsiyet", "kadin")
+            ses = DIL_SESLERI.get(dil, DIL_SESLERI["Türkçe"]).get(cinsiyet, "tr-TR-EmelNeural")
             hiz = g.get("hiz", "+0%")
             asyncio.run(edge_tts.Communicate(metin, ses, rate=hiz).save("ders.mp3"))
             self.send_response(200); self.send_header("Content-type", "audio/mpeg"); self.end_headers()
@@ -185,8 +202,9 @@ class OgretmenHandler(BaseHTTPRequestHandler):
         try:
             sonuc = ogret(
                 g.get("istek", ""),
-                g.get("mod", "konu"),
-                g.get("seviye", "Orta"),
+                g.get("mod", "dil"),
+                g.get("dil", "İngilizce"),
+                g.get("seviye", "Başlangıç"),
                 g.get("dosya_verisi"),
                 g.get("dosya_turu"),
                 g.get("gecmis", "")
@@ -197,5 +215,5 @@ class OgretmenHandler(BaseHTTPRequestHandler):
         self.wfile.write(json.dumps(sonuc, ensure_ascii=False).encode("utf-8"))
 
 PORT = int(os.environ.get("PORT", 8080))
-print(f"--- BİLGE AI SANAL ÖĞRETMEN HAZIR (Port: {PORT}) ---")
+print(f"--- BİLGE AI 7 DİLLİ ÖĞRETMEN HAZIR (Port: {PORT}) ---")
 HTTPServer(("0.0.0.0", PORT), OgretmenHandler).serve_forever()
