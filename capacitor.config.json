@@ -2,7 +2,7 @@
   "appId": "com.bilge.ogretmen",
   "appName": "Bilge Öğretmen",
   "webDir": "www",
-  "server": {
+  "server": "https://bilge-ogretmen.onrender.com"
     "url": "https://onrender.com",
     "androidScheme": "https",
     "cleartext": true
