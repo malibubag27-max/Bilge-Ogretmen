@@ -1,0 +1,10 @@
+{
+  "appId": "com.bilge.ogretmen",
+  "appName": "Bilge Öğretmen",
+  "webDir": "www",
+  "server": {
+    "url": "https://onrender.com",
+    "androidScheme": "https",
+    "cleartext": true
+  }
+}
