@@ -3,7 +3,7 @@
   "appName": "Bilge Öğretmen",
   "webDir": "www",
   "server": {
-    "url": "https://onrender.com",
+    "url": "https://bilge-ogretmen.onrender.com",
     "androidScheme": "https",
     "cleartext": true
   }
