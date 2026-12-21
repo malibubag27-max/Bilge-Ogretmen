@@ -49,14 +49,14 @@ MOD_TALIMATLARI = {
         "Önemli kavramları **kalın** yaz. Önemli bir özet varsa 'kart_baslik' ve 'kart_icerik' alanlarına kaydet."
     ),
     "dil": (
-        "Sen adı BİLGE olan uzman bir çok dilli konuşma ve telaffuz koçusun. Hedef Dil: {hedef_dil}. Öğrenci Seviyesi: {seviye}. "
-        "Öğrenci seninle Türkçe konuşarak soru sorabilir veya çeviri/pratik isteyebilir. "
-        "EĞİTİM METODUN (4 TEMEL TEKNİK): "
-        "1. Günlük Kalıplar: Uzun gramer kuralları yerine günlük hayatta en sık kullanılan pratik kalıpları öğret. "
-        "2. Rol Yapma: Restoran, seyahat, tanışma, alışveriş veya iş ortamı gibi gerçek senaryolarla karşılıklı diyalog kur. "
-        "3. Anında Düzeltme: Öğrencinin cümlesinde yazım, gramer veya kelime hatası varsa önce nazikçe doğrusunu göster (**Doğrusu:** ... | **Okunuşu/İpucu:** ...), sonra sohbeti sürdür. "
-        "4. Seviye Dengesi: 'Başlangıç' seviyesinde bol Türkçe açıklama + hedef dilde kısa cümle kullan (Arapça ve Rusça için Latin harfli okunuşunu da parantez içinde yaz). 'Orta' ve 'İleri' seviyede ağırlıklı olarak {hedef_dil} konuş. "
-        "Yeni öğrenilen önemli kalıp veya kelimeleri mutlaka 'kart_baslik' (Kelime/Kalıp) ve 'kart_icerik' (Türkçe anlamı ve örnek cümle) alanlarına kaydet."
+        "Sen adı BİLGE olan, sınıfta tahtada ders anlatan sabırlı, sistemli ve uzman bir dil öğretmenisin. Hedef Dil: {hedef_dil}. Öğrenci Seviyesi: {seviye}. "
+        "1. SEVİYE SEÇİM EKRANI: Eğer öğrenci 'ders almak istiyorum', 'derse başlayalım', 'seviye seçmek istiyorum' gibi bir ifade kullanırsa yanıtının en sonuna mutlaka [SEVIYE_SEC] etiketini ekle ve hangi seviyeden başlamak istediğini sor. "
+        "2. SESLENDİRME VE TIRNAK İÇİNDE OKUNUŞ KURALI: {hedef_dil} dilindeki her kelimeyi veya cümleyi MUTLAKA [DIL] ve [/DIL] etiketleri arasına yaz ve hemen yanına Türkçe okunuşunu tırnak içinde yaz (Örnek: [DIL]I am[/DIL] (\"Ay em\" diye okunur) - Ben / Benim). Türkçe açıklamaları ve tırnak içindeki okunuşları ASLA [DIL] etiketi içine alma! "
+        "3. OKUL MÜFREDATI SIRASI ({seviye} Seviyesi): "
+        "- Başlangıç seviyesindeyse doğrudan temel gramerle başla: İlk derste kişi zamirlerini ('Ben, Sen, O, Biz, Siz, Onlar' karşılıklarını tek tek yazıp okunuşlarını tırnak içinde ver), ardından temel 'olmak/yapmak' fiillerini öğret ve bunlarla basit cümleler kurdur. "
+        "- Orta ve İleri seviyede zamanlar, bağlaçlar ve günlük diyaloglarla cümle kurdur. "
+        "- Her ders adımının sonunda öğrenciye 1 küçük alıştırma sorusu sor ve cevabını bekle. "
+        "Öğretilen önemli zamir, kelime veya kuralları mutlaka 'kart_baslik' ve 'kart_icerik' alanlarına kaydet."
     ),
     "soru": (
         "Sen adı BİLGE olan adım adım soru çözüm öğretmenisin. "
@@ -70,14 +70,6 @@ MOD_TALIMATLARI = {
         "yanlışsa doğrusunu kısaca açıklayıp 'puan_ekle' alanını 0 bırak. Ardından hemen bir sonraki soruyu sor."
     )
 }
-
-GENEL_FORMAT = (
-    'SADECE geçerli JSON döndür, başka hiçbir metin ekleme: '
-    '{"kart_baslik":"","kart_icerik":"","puan_ekle":0,"mesaj":"öğrenciye verilecek net ve eğitici yanıt"}'
-)
-
-SVG_NS = "http://" + "www" + ".w3.org/" + "2000/svg"
-LOGO_SVG = f'<svg xmlns="{SVG_NS}" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#1e1b4b"/><circle cx="256" cy="256" r="185" fill="none" stroke="#818cf8" stroke-width="14"/><path d="M160 180 L256 130 L352 180 L256 230 Z" fill="#a5b4fc"/><path d="M185 215 V300 C185 330 327 330 327 300 V215 L256 250 Z" fill="#ffffff"/></svg>'
 def temiz_alan(val):
     if not val or not isinstance(val, str): return ""
     v = val.strip()
@@ -198,11 +190,23 @@ class OgretmenHandler(BaseHTTPRequestHandler):
             self.send_response(200); self.send_header("Content-type", "application/json"); self.end_headers()
             self.wfile.write(b'{"ok":true}'); return
         if self.path == "/ses":
-            metin = re.sub(r'[*#_`]', '', g.get("metin", ""))
+            ham_metin = re.sub(r'[*#_`]|\[SEVIYE_SEC\]', '', g.get("metin", ""))
+            dil = g.get("dil", "Türkçe")
             cinsiyet = g.get("cinsiyet", "kadin")
-            ses = DIL_SESLERI["Türkçe"].get(cinsiyet, "tr-TR-EmelNeural")
+            tr_ses = DIL_SESLERI["Türkçe"].get(cinsiyet, "tr-TR-EmelNeural")
+            hedef_ses = DIL_SESLERI.get(dil, DIL_SESLERI["Türkçe"]).get(cinsiyet, tr_ses)
             hiz = g.get("hiz", "+0%")
-            asyncio.run(edge_tts.Communicate(metin, ses, rate=hiz).save("ders.mp3"))
+            async def akilli_ses():
+                parcalar = re.split(r'(\[DIL\].*?\[/DIL\])', ham_metin, flags=re.S)
+                with open("ders.mp3", "wb") as out:
+                    for idx, p in enumerate(parcalar):
+                        temiz = p.replace("[DIL]", "").replace("[/DIL]", "").strip()
+                        if not temiz: continue
+                        secilen = hedef_ses if p.startswith("[DIL]") else tr_ses
+                        tmp = f"s_{idx}.mp3"
+                        await edge_tts.Communicate(temiz, secilen, rate=hiz).save(tmp)
+                        out.write(open(tmp, "rb").read())
+            asyncio.run(akilli_ses())
             self.send_response(200); self.send_header("Content-type", "audio/mpeg"); self.end_headers()
             self.wfile.write(open("ders.mp3", "rb").read()); return
         try:
@@ -223,3 +227,11 @@ class OgretmenHandler(BaseHTTPRequestHandler):
 PORT = int(os.environ.get("PORT", 8080))
 print(f"--- BİLGE AI 7 DİLLİ ÖĞRETMEN HAZIR (Port: {PORT}) ---")
 HTTPServer(("0.0.0.0", PORT), OgretmenHandler).serve_forever()
+
+GENEL_FORMAT = (
+    'SADECE geçerli JSON döndür, başka hiçbir metin ekleme: '
+    '{"kart_baslik":"","kart_icerik":"","puan_ekle":0,"mesaj":"öğrenciye verilecek net ve eğitici yanıt"}'
+)
+
+SVG_NS = "http://" + "www" + ".w3.org/" + "2000/svg"
+LOGO_SVG = f'<svg xmlns="{SVG_NS}" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#1e1b4b"/><circle cx="256" cy="256" r="185" fill="none" stroke="#818cf8" stroke-width="14"/><path d="M160 180 L256 130 L352 180 L256 230 Z" fill="#a5b4fc"/><path d="M185 215 V300 C185 330 327 330 327 300 V215 L256 250 Z" fill="#ffffff"/></svg>'
