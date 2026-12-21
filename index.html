@@ -282,7 +282,9 @@ function seviyeBaslat(sev){
   let canliKutu=document.getElementById("canliSecimKutusu");
   if(canliKutu)canliKutu.innerHTML="";
   let dil=document.getElementById("dilSec").value;
-  document.getElementById("m").value=dil+" dilinde "+sev+" seviyesinden okul müfredatıyla ilk derse başlayalım.";
+  balonEkle("a","Haydi derse başlayalım!","");
+  if(canli)document.getElementById("sesAlt").innerHTML="<b>Haydi derse başlayalım!</b>";
+  document.getElementById("m").value=dil+" dilinde "+sev+" seviyesi ilk konu anlatımını başlat. Yanıtının en başına mutlaka 'Haydi derse başlayalım! ' cümlesini ekle.";
   gonder(canli);
 }
 
