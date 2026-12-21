@@ -70,6 +70,11 @@ MOD_TALIMATLARI = {
         "yanlışsa doğrusunu kısaca açıklayıp 'puan_ekle' alanını 0 bırak. Ardından hemen bir sonraki soruyu sor."
     )
 }
+GENEL_FORMAT = (
+    'SADECE geçerli JSON döndür, başka hiçbir metin ekleme: '
+    '{"kart_baslik":"","kart_icerik":"","puan_ekle":0,"mesaj":"öğrenciye verilecek net ve eğitici yanıt"}'
+)
+
 def temiz_alan(val):
     if not val or not isinstance(val, str): return ""
     v = val.strip()
