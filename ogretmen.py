@@ -70,6 +70,14 @@ MOD_TALIMATLARI = {
         "yanlışsa doğrusunu kısaca açıklayıp 'puan_ekle' alanını 0 bırak. Ardından hemen bir sonraki soruyu sor."
     )
 }
+
+GENEL_FORMAT = (
+    'SADECE geçerli JSON döndür, başka hiçbir metin ekleme: '
+    '{"kart_baslik":"","kart_icerik":"","puan_ekle":0,"mesaj":"öğrenciye verilecek net ve eğitici yanıt"}'
+)
+
+SVG_NS = "http://" + "www" + ".w3.org/" + "2000/svg"
+LOGO_SVG = f'<svg xmlns="{SVG_NS}" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#1e1b4b"/><circle cx="256" cy="256" r="185" fill="none" stroke="#818cf8" stroke-width="14"/><path d="M160 180 L256 130 L352 180 L256 230 Z" fill="#a5b4fc"/><path d="M185 215 V300 C185 330 327 330 327 300 V215 L256 250 Z" fill="#ffffff"/></svg>'
 def temiz_alan(val):
     if not val or not isinstance(val, str): return ""
     v = val.strip()
@@ -118,10 +126,6 @@ def model_cagir(parcalar):
         except Exception as e:
             hata = e
     raise hata
-GENEL_FORMAT = (
-    'SADECE geçerli JSON döndür, başka hiçbir metin ekleme: '
-    '{"kart_baslik":"","kart_icerik":"","puan_ekle":0,"mesaj":"öğrenciye verilecek net ve eğitici yanıt"}'
-)
 
 def ogret(istek, mod="dil", hedef_dil="Türkçe", seviye="Başlangıç", d_veri=None, d_tur=None, gecmis=""):
     ham_talimat = MOD_TALIMATLARI.get(mod, MOD_TALIMATLARI["dil"])
@@ -195,9 +199,8 @@ class OgretmenHandler(BaseHTTPRequestHandler):
             self.wfile.write(b'{"ok":true}'); return
         if self.path == "/ses":
             metin = re.sub(r'[*#_`]', '', g.get("metin", ""))
-            dil = g.get("dil", "Türkçe")
             cinsiyet = g.get("cinsiyet", "kadin")
-            ses = DIL_SESLERI.get(dil, DIL_SESLERI["Türkçe"]).get(cinsiyet, "tr-TR-EmelNeural")
+            ses = DIL_SESLERI["Türkçe"].get(cinsiyet, "tr-TR-EmelNeural")
             hiz = g.get("hiz", "+0%")
             asyncio.run(edge_tts.Communicate(metin, ses, rate=hiz).save("ders.mp3"))
             self.send_response(200); self.send_header("Content-type", "audio/mpeg"); self.end_headers()
@@ -220,11 +223,3 @@ class OgretmenHandler(BaseHTTPRequestHandler):
 PORT = int(os.environ.get("PORT", 8080))
 print(f"--- BİLGE AI 7 DİLLİ ÖĞRETMEN HAZIR (Port: {PORT}) ---")
 HTTPServer(("0.0.0.0", PORT), OgretmenHandler).serve_forever()
-
-GENEL_FORMAT = (
-    'SADECE geçerli JSON döndür, başka hiçbir metin ekleme: '
-    '{"kart_baslik":"","kart_icerik":"","puan_ekle":0,"mesaj":"öğrenciye verilecek net ve eğitici yanıt"}'
-)
-
-SVG_NS = "http://" + "www" + ".w3.org/" + "2000/svg"
-LOGO_SVG = f'<svg xmlns="{SVG_NS}" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#1e1b4b"/><circle cx="256" cy="256" r="185" fill="none" stroke="#818cf8" stroke-width="14"/><path d="M160 180 L256 130 L352 180 L256 230 Z" fill="#a5b4fc"/><path d="M185 215 V300 C185 330 327 330 327 300 V215 L256 250 Z" fill="#ffffff"/></svg>'
