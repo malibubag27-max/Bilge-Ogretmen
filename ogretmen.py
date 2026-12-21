@@ -69,14 +69,6 @@ MOD_TALIMATLARI = {
         "yanlışsa doğrusunu kısaca açıklayıp 'puan_ekle' alanını 0 bırak. Ardından hemen bir sonraki soruyu sor."
     )
 }
-
-GENEL_FORMAT = (
-    'SADECE geçerli JSON döndür, başka hiçbir metin ekleme: '
-    '{"kart_baslik":"","kart_icerik":"","puan_ekle":0,"mesaj":"öğrenciye verilecek net ve eğitici yanıt"}'
-)
-
-SVG_NS = "http://" + "www" + ".w3.org/" + "2000/svg"
-LOGO_SVG = f'<svg xmlns="{SVG_NS}" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#1e1b4b"/><circle cx="256" cy="256" r="185" fill="none" stroke="#818cf8" stroke-width="14"/><path d="M160 180 L256 130 L352 180 L256 230 Z" fill="#a5b4fc"/><path d="M185 215 V300 C185 330 327 330 327 300 V215 L256 250 Z" fill="#ffffff"/></svg>'
 def temiz_alan(val):
     if not val or not isinstance(val, str): return ""
     v = val.strip()
@@ -158,7 +150,7 @@ def ogret(istek, mod="dil", hedef_dil="İngilizce", seviye="Başlangıç", d_ver
         "bilgi": " | ".join(bilgi),
         "puan": puan_depo()["puan"]
     }
-MANIFEST = '{"name":"BİLGE AI Öğretmen","short_name":"BİLGE","start_url":"/","display":"standalone","background_color":"#0f172a","theme_color":"#1e1b4b","icons":[{"src":"/icon.svg","sizes":"512x512","type":"image/svg+xml"}]}'
+MANIFEST = '{"name":"Bilge Öğretmen","short_name":"Bilge","start_url":"/","display":"standalone","background_color":"#0f172a","theme_color":"#1e1b4b","icons":[{"src":"/logo.png","sizes":"512x512","type":"image/png"}]}'
 
 class OgretmenHandler(BaseHTTPRequestHandler):
     def do_HEAD(self):
@@ -170,6 +162,12 @@ class OgretmenHandler(BaseHTTPRequestHandler):
         if self.path == "/icon.svg":
             self.send_response(200); self.send_header("Content-type", "image/svg+xml"); self.end_headers()
             self.wfile.write(LOGO_SVG.encode("utf-8")); return
+        if self.path == "/logo.png" and os.path.exists("logo.png"):
+            self.send_response(200); self.send_header("Content-type", "image/png"); self.end_headers()
+            self.wfile.write(open("logo.png", "rb").read()); return
+        if self.path in ("/kadin.jpg", "/erkek.jpg") and os.path.exists(self.path[1:]):
+            self.send_response(200); self.send_header("Content-type", "image/jpeg"); self.end_headers()
+            self.wfile.write(open(self.path[1:], "rb").read()); return
         if self.path == "/manifest.json":
             self.send_response(200); self.send_header("Content-type", "application/json"); self.end_headers()
             self.wfile.write(MANIFEST.encode("utf-8")); return
@@ -217,3 +215,11 @@ class OgretmenHandler(BaseHTTPRequestHandler):
 PORT = int(os.environ.get("PORT", 8080))
 print(f"--- BİLGE AI 7 DİLLİ ÖĞRETMEN HAZIR (Port: {PORT}) ---")
 HTTPServer(("0.0.0.0", PORT), OgretmenHandler).serve_forever()
+
+GENEL_FORMAT = (
+    'SADECE geçerli JSON döndür, başka hiçbir metin ekleme: '
+    '{"kart_baslik":"","kart_icerik":"","puan_ekle":0,"mesaj":"öğrenciye verilecek net ve eğitici yanıt"}'
+)
+
+SVG_NS = "http://" + "www" + ".w3.org/" + "2000/svg"
+LOGO_SVG = f'<svg xmlns="{SVG_NS}" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#1e1b4b"/><circle cx="256" cy="256" r="185" fill="none" stroke="#818cf8" stroke-width="14"/><path d="M160 180 L256 130 L352 180 L256 230 Z" fill="#a5b4fc"/><path d="M185 215 V300 C185 330 327 330 327 300 V215 L256 250 Z" fill="#ffffff"/></svg>'
