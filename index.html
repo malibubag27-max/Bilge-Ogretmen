@@ -27,6 +27,7 @@
   .secimGrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
   .secimBtn{background:#312e81;color:#fff;border:1px solid #818cf8;padding:8px 11px;border-radius:12px;font-size:12px;font-weight:bold;cursor:pointer}
   .secimBtn:active{background:#4f46e5;transform:scale(0.97)}
+  .baslatBtn{background:#059669;color:#fff;border:2px solid #34d399;padding:11px 18px;border-radius:14px;font-size:14px;font-weight:bold;width:100%;box-shadow:0 4px 15px rgba(16,185,129,0.4);cursor:pointer}
   .bilgiNot{font-size:11px;color:#a5b4fc;margin-top:6px;background:rgba(79,70,229,0.2);padding:4px 8px;border-radius:8px}
   .alt{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;border-top:1px solid rgba(255,255,255,0.1);padding-top:6px}
   .sb{background:none;border:none;color:#a5b4fc;font-size:12px;padding:0;font-weight:bold}
@@ -46,7 +47,7 @@
   .konusmaEfekt{animation:nefes 0.45s infinite alternate;box-shadow:0 0 60px rgba(16,185,129,0.9)}
   .dinlemeEfekt{box-shadow:0 0 55px rgba(59,130,246,0.95);transform:scale(1.04)}
   @keyframes nefes{from{transform:scale(1)}to{transform:scale(1.06)}}
-  #altyaziPanel{width:100%;max-width:440px;background:rgba(15,23,42,0.94);border:1px solid #4338ca;border-radius:16px;padding:12px 14px;min-height:110px;max-height:210px;overflow-y:auto;text-align:left;font-size:14px;line-height:1.5;color:#f8fafc;box-shadow:0 8px 25px rgba(0,0,0,0.6)}
+  #altyaziPanel{width:100%;max-width:440px;background:rgba(15,23,42,0.94);border:1px solid #4338ca;border-radius:16px;padding:12px 14px;min-height:110px;max-height:220px;overflow-y:auto;text-align:left;font-size:14px;line-height:1.5;color:#f8fafc;box-shadow:0 8px 25px rgba(0,0,0,0.6)}
   .kapat{background:#dc2626;color:#fff;border:none;padding:13px 38px;border-radius:30px;font-size:16px;font-weight:bold}
 </style>
 </head>
@@ -121,7 +122,7 @@
   </div>
   <div id="altyaziPanel">
     <div style="font-size:11px;color:#818cf8;font-weight:bold;margin-bottom:4px">📝 Canlı Yazım & Seçim:</div>
-    <div id="sesAlt">Merhaba! "Ders almak istiyorum" diyerek dil ve seviye seçebilirsin...</div>
+    <div id="sesAlt">Merhaba! "Dil öğrenmek istiyorum" diyerek başlayabilirsin...</div>
     <div id="canliSecimKutusu" class="secimGrid"></div>
   </div>
   <button class="kapat" onclick="sesKapat()">✖ Dersi Bitir</button>
@@ -155,11 +156,11 @@ setInterval(saatGuncelle,1000);saatGuncelle();
 function dilDegisti(){
   hocaGuncelle();
   let dil=document.getElementById("dilSec").value;
-  balonEkle("a","🌍 Hedef dil **" + dil + "** olarak ayarlandı. Derse başlamak için **\"Ders almak istiyorum\"** yazabilir veya söyleyebilirsin!","");
+  balonEkle("a","🌍 Hedef dil **" + dil + "** olarak ayarlandı. Başlamak için **\"Dil öğrenmek istiyorum\"** yazabilir veya söyleyebilirsin!","");
 }
 
 const MOD_ACIKLAMA={
-  dil:"🗣️ **Dil Pratiği Modu:** Okul müfredatı sırasıyla temel gramerden (zamirler, fiiller) başlayıp cümle kurmaya geçelim. Başlamak için **\"Ders almak istiyorum\"** demen yeterli!",
+  dil:"🗣️ **Dil Pratiği Modu:** Okul müfredatı sırasıyla temel gramerden (zamirler, fiiller) başlayıp cümle kurmaya geçelim. Başlamak için **\"Dil öğrenmek istiyorum\"** demen yeterli!",
   konu:"🎓 **Konu Anlatımı Modu:** Öğrenmek istediğin herhangi bir konuyu yaz veya söyle; sıfırdan örneklerle anlatayım.",
   soru:"📸 **Soru Çözümü Modu:** Sorunun fotoğrafını çek (📷) veya yaz; adım adım çözüm mantığını öğreteyim.",
   sinav:"📝 **Sözlü Sınav Modu:** Seçtiğin dilde veya konuda sana sorular sorup cevaplarını puanlayayım!"
@@ -199,7 +200,7 @@ async function kartSil(idx){
 }
 function sohbetTemizle(){
   gecmisListe=[];
-  document.getElementById("chat").innerHTML='<div class="msg a">Merhaba! Ben <b>BİLGE</b>. 7 dilde okul müfredatı sırasıyla dil eğitimi, konu anlatımı ve soru çözümü için hazırım. Başlamak için <b>"Ders almak istiyorum"</b> yazabilir veya söyleyebilirsin!</div>';
+  document.getElementById("chat").innerHTML='<div class="msg a">Merhaba! Ben <b>BİLGE</b>. 7 dilde okul müfredatı sırasıyla dil eğitimi, konu anlatımı ve soru çözümü için hazırım. Başlamak için <b>"Dil öğrenmek istiyorum"</b> yazabilir veya söyleyebilirsin!</div>';
   document.getElementById("yanMenu").style.display="none";
 }
 sohbetTemizle();
@@ -225,6 +226,7 @@ function fotoCek(){
   document.getElementById("dBilgi").innerText="Soru Fotoğrafı";document.getElementById("oniz").style.display="flex";
   kameraKapat();
 }
+
 const DILLER_LISTE=[
   ["İngilizce","🇬🇧 İngilizce"],
   ["Almanca","🇩🇪 Almanca"],
@@ -241,51 +243,61 @@ const SEVIYELER_LISTE=[
   ["İleri","🔴 İleri (Akıcı Konuşma)"]
 ];
 
-function secimEkraniGoster(tip){
-  let soru=(tip==="dil")?"Hangi dil için ders almak istersiniz?":"Harika! Şimdi hangi seviyeden başlayalım?";
-  let liste=(tip==="dil")?DILLER_LISTE:SEVIYELER_LISTE;
+function butonlariCiz(soru, butonlar){
   let c=document.getElementById("chat"),d=document.createElement("div");d.className="msg a";
   d.innerHTML="<div><b>"+soru+"</b></div>";
   let grid=document.createElement("div");grid.className="secimGrid";
-  liste.forEach(item=>{
-    let b=document.createElement("button");b.className="secimBtn";b.innerText=item[1];
-    b.onclick=()=>{(tip==="dil")?dilSecildi(item[0]):seviyeBaslat(item[0]);};
-    grid.appendChild(b);
+  butonlar.forEach(item=>{
+    let b=document.createElement("button");b.className=item[2]||"secimBtn";b.innerText=item[0];
+    b.onclick=item[1];grid.appendChild(b);
   });
   d.appendChild(grid);c.appendChild(d);c.scrollTop=c.scrollHeight;
 
   let canliKutu=document.getElementById("canliSecimKutusu");
   if(canliKutu){
     canliKutu.innerHTML="";
-    liste.forEach(item=>{
-      let b=document.createElement("button");b.className="secimBtn";b.innerText=item[1];
-      b.onclick=()=>{(tip==="dil")?dilSecildi(item[0]):seviyeBaslat(item[0]);};
-      canliKutu.appendChild(b);
+    butonlar.forEach(item=>{
+      let b=document.createElement("button");b.className=item[2]||"secimBtn";b.innerText=item[0];
+      b.onclick=item[1];canliKutu.appendChild(b);
     });
   }
   if(canli){
-    document.getElementById("sesAlt").innerHTML="<b>"+soru+"</b>";
-    sesOku(soru);
+    sesOku(soru, ()=>{document.getElementById("sesAlt").innerHTML="<b>"+soru+"</b>";});
+  }
+}
+
+function secimEkraniGoster(tip){
+  if(tip==="dil"){
+    let bListe=DILLER_LISTE.map(x=>[x[1], ()=>dilSecildi(x[0]), "secimBtn"]);
+    butonlariCiz("Hangi dil için ders almak istersiniz?", bListe);
+  }else if(tip==="seviye"){
+    let bListe=SEVIYELER_LISTE.map(x=>[x[1], ()=>seviyeSecildi(x[0]), "secimBtn"]);
+    butonlariCiz("Harika! Şimdi hangi seviyeden başlayalım?", bListe);
+  }else if(tip==="baslat"){
+    let dil=document.getElementById("dilSec").value,sev=document.getElementById("seviyeSec").value;
+    butonlariCiz(dil+" ("+sev+" seviyesi) için hazırlıklar tamam!", [["🚀 Haydi derse başlayalım!", ()=>dersiBaslat(), "baslatBtn"]]);
   }
 }
 
 function dilSecildi(secilenDil){
   document.getElementById("dilSec").value=secilenDil;
   hocaGuncelle();
-  balonEkle("u",secilenDil+" dersi almak istiyorum.","");
+  balonEkle("u",secilenDil+" seçildi.","");
   secimEkraniGoster("seviye");
 }
 
-function seviyeBaslat(sev){
+function seviyeSecildi(sev){
   document.getElementById("seviyeSec").value=sev;
   hocaGuncelle();
+  balonEkle("u",sev+" seviyesi seçildi.","");
+  secimEkraniGoster("baslat");
+}
+
+function dersiBaslat(){
   let canliKutu=document.getElementById("canliSecimKutusu");
   if(canliKutu)canliKutu.innerHTML="";
-  let dil=document.getElementById("dilSec").value;
-  balonEkle("a","Haydi derse başlayalım!","");
-  if(canli)document.getElementById("sesAlt").innerHTML="<b>Haydi derse başlayalım!</b>";
-  document.getElementById("m").value=dil+" dilinde "+sev+" seviyesi ilk konu anlatımını başlat. Yanıtının en başına mutlaka 'Haydi derse başlayalım! ' cümlesini ekle.";
-  gonder(canli);
+  let dil=document.getElementById("dilSec").value,sev=document.getElementById("seviyeSec").value;
+  gonder(canli, dil+" dilinde "+sev+" seviyesi ilk konu anlatımını başlat. Yanıtının en başına mutlaka 'Haydi derse başlayalım! ' yaz.", "🚀 Haydi derse başlayalım!");
 }
 
 function dSec(id){
@@ -300,7 +312,7 @@ function sesAc(){
   canli=true;hocaGuncelle();
   document.getElementById("canliSecimKutusu").innerHTML="";
   document.getElementById("sesModal").style.display="flex";
-  document.getElementById("sesAlt").innerText='Merhaba! "Ders almak istiyorum" diyerek dil ve seviye seçebilirsin...';
+  document.getElementById("sesAlt").innerText='Merhaba! "Dil öğrenmek istiyorum" diyerek başlayabilirsin...';
   canliDinle();
 }
 function sesKapat(){
@@ -342,25 +354,29 @@ function tekDinle(){
   r.onend=()=>{btn.style.background="#0284c7";inp.placeholder="Türkçe yaz veya konuş...";if(son){inp.value=son;gonder(true);}};
   try{r.start();}catch(e){btn.style.background="#0284c7";}
 }
-async function sesOku(t){
+async function sesOku(t, onBasla){
   sesDurdur();konusuyor=true;if(rec){try{rec.abort();}catch(e){}}
   let dil=(aktifMod==="dil")?document.getElementById("dilSec").value:"Türkçe";
   let cinsiyet=document.getElementById("cinsiyetSec").value;
-  if(canli){
-    document.getElementById("sesDurum").innerText="Hoca Anlatıyor...";
-    document.getElementById("hocaCerceve").className="portreKutu konusmaEfekt";
-    document.getElementById("sesAlt").innerHTML=bicimle(t);
-  }
+  if(canli)document.getElementById("sesDurum").innerText="Ses Hazırlanıyor...";
   try{
     let res=await fetch("/ses",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({metin:t,dil:dil,cinsiyet:cinsiyet,hiz:"+0%"})});
     let b=await res.blob(),a=document.getElementById("oyn");a.src=URL.createObjectURL(b);
+    a.onplay=()=>{
+      if(onBasla)onBasla();
+      if(canli){
+        document.getElementById("sesDurum").innerText="Hoca Anlatıyor...";
+        document.getElementById("hocaCerceve").className="portreKutu konusmaEfekt";
+        document.getElementById("sesAlt").innerHTML=bicimle(t);
+      }
+    };
     a.onended=()=>{
       konusuyor=false;
       document.getElementById("hocaCerceve").className="portreKutu";
       if(canli)setTimeout(()=>{if(canli&&!konusuyor)canliDinle();},300);
     };
-    a.play();
-  }catch(e){konusuyor=false;if(canli)canliDinle();}
+    await a.play();
+  }catch(e){if(onBasla)onBasla();konusuyor=false;if(canli)canliDinle();}
 }
 function bicimle(t){
   let temiz=t.replace(/\[\/?DIL\]/g,"").replace(/\[SEVIYE_SEC\]/g,"");
@@ -372,24 +388,17 @@ function balonEkle(rol,metin,bilgi,tamUrl){
   if(tamUrl){let ui=document.createElement("img");ui.src=tamUrl;d.appendChild(ui);}
   if(rol==="u"){yazi.innerText=metin;c.appendChild(d);c.scrollTop=c.scrollHeight;return;}
   yazi.innerHTML=bicimle(metin);
-  if(metin.includes("[SEVIYE_SEC]")){
-    let kutu=document.createElement("div");kutu.className="secimGrid";
-    SEVIYELER_LISTE.forEach(s=>{
-      let b=document.createElement("button");b.className="secimBtn";b.innerText=s[1];b.onclick=()=>seviyeBaslat(s[0]);kutu.appendChild(b);
-    });
-    d.appendChild(kutu);
-  }
   if(bilgi){let b=document.createElement("div");b.className="bilgiNot";b.innerText=bilgi;d.appendChild(b);}
   let alt=document.createElement("div");alt.className="alt";
   let oku=document.createElement("button");oku.className="sb";oku.innerText="🔊 Sesli Dinle";oku.onclick=()=>sesOku(metin);
   alt.appendChild(oku);d.appendChild(alt);c.appendChild(d);c.scrollTop=c.scrollHeight;
 }
-async function gonder(sesliMi){
-  let inp=document.getElementById("m"),istek=inp.value.trim();
+async function gonder(sesliMi, ozelIstek, ekrandaGorunen){
+  let inp=document.getElementById("m"),istek=ozelIstek||inp.value.trim();
   if((!istek&&!dosya)||isleniyor)return;
-  inp.value="";
+  if(!ozelIstek)inp.value="";
   let kucuk=istek.toLowerCase();
-  if(!dosya && (kucuk.includes("ders almak istiyorum") || kucuk==="ders" || kucuk.includes("derse başlayalım"))){
+  if(!ozelIstek && !dosya && (kucuk.includes("dil öğrenmek istiyorum") || kucuk.includes("ders almak istiyorum") || kucuk==="ders" || kucuk.includes("derse başlayalım"))){
     balonEkle("u",istek,"");
     secimEkraniGoster("dil");
     return;
@@ -398,8 +407,8 @@ async function gonder(sesliMi){
   let canliKutu=document.getElementById("canliSecimKutusu");
   if(canliKutu)canliKutu.innerHTML="";
   let tamUrl=dosya&&dosya.tam?dosya.tam:null;
-  balonEkle("u",istek||(dosya?dosya.ad:""),"",tamUrl);
-  gecmisListe.push("Öğrenci: "+(istek||dosya.ad));
+  balonEkle("u",ekrandaGorunen||istek||(dosya?dosya.ad:""),"",tamUrl);
+  gecmisListe.push("Öğrenci: "+(ekrandaGorunen||istek||dosya.ad));
   let dil=document.getElementById("dilSec").value;
   let body={istek:istek,mod:aktifMod,dil:dil,seviye:document.getElementById("seviyeSec").value,dosya_verisi:dosya?dosya.veri:null,dosya_turu:dosya?dosya.tur:null,gecmis:gecmisListe.slice(-6).join("\n")};
   dIptal();
@@ -407,10 +416,13 @@ async function gonder(sesliMi){
   try{
     let r=await fetch("/sor",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     let d=await r.json();
-    balonEkle("a",d.yanit,d.bilgi||"");
     gecmisListe.push("BİLGE: "+d.yanit);
     if(d.puan!==undefined)document.getElementById("puanGoster").innerText="🏆 "+d.puan+" P";
-    if(sesliMi||canli)sesOku(d.yanit);
+    if(sesliMi||canli){
+      sesOku(d.yanit, ()=>balonEkle("a",d.yanit,d.bilgi||""));
+    }else{
+      balonEkle("a",d.yanit,d.bilgi||"");
+    }
   }catch(e){balonEkle("a","Bağlantı hatası: "+e,"");}
   finally{isleniyor=false;if(canli&&!konusuyor)setTimeout(canliDinle,500);}
 }
