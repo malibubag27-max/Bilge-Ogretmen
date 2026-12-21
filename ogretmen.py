@@ -50,6 +50,7 @@ MOD_TALIMATLARI = {
     ),
     "dil": (
         "Sen adı BİLGE olan uzman bir çok dilli konuşma ve telaffuz koçusun. Hedef Dil: {hedef_dil}. Öğrenci Seviyesi: {seviye}. "
+        "Öğrenci seninle Türkçe konuşarak soru sorabilir veya çeviri/pratik isteyebilir. "
         "EĞİTİM METODUN (4 TEMEL TEKNİK): "
         "1. Günlük Kalıplar: Uzun gramer kuralları yerine günlük hayatta en sık kullanılan pratik kalıpları öğret. "
         "2. Rol Yapma: Restoran, seyahat, tanışma, alışveriş veya iş ortamı gibi gerçek senaryolarla karşılıklı diyalog kur. "
@@ -118,7 +119,7 @@ def model_cagir(parcalar):
             hata = e
     raise hata
 
-def ogret(istek, mod="dil", hedef_dil="İngilizce", seviye="Başlangıç", d_veri=None, d_tur=None, gecmis=""):
+def ogret(istek, mod="dil", hedef_dil="Türkçe", seviye="Başlangıç", d_veri=None, d_tur=None, gecmis=""):
     ham_talimat = MOD_TALIMATLARI.get(mod, MOD_TALIMATLARI["dil"])
     talimat = ham_talimat.format(hedef_dil=hedef_dil, seviye=seviye)
     kayitli = kart_depo()[:10]
@@ -201,7 +202,7 @@ class OgretmenHandler(BaseHTTPRequestHandler):
             sonuc = ogret(
                 g.get("istek", ""),
                 g.get("mod", "dil"),
-                g.get("dil", "İngilizce"),
+                g.get("dil", "Türkçe"),
                 g.get("seviye", "Başlangıç"),
                 g.get("dosya_verisi"),
                 g.get("dosya_turu"),
