@@ -24,6 +24,9 @@
   .msg{padding:10px 14px;border-radius:16px;max-width:88%;line-height:1.5;word-wrap:break-word;overflow-wrap:break-word;white-space:pre-wrap;font-size:14px}
   .u{background:#3b82f6;align-self:flex-end}.u img{max-width:100%;max-height:180px;border-radius:10px;display:block;margin-top:6px}
   .a{background:#1e1b4b;align-self:flex-start;border:1px solid #4338ca}
+  .secimGrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .secimBtn{background:#312e81;color:#fff;border:1px solid #818cf8;padding:8px 11px;border-radius:12px;font-size:12px;font-weight:bold;cursor:pointer}
+  .secimBtn:active{background:#4f46e5;transform:scale(0.97)}
   .bilgiNot{font-size:11px;color:#a5b4fc;margin-top:6px;background:rgba(79,70,229,0.2);padding:4px 8px;border-radius:8px}
   .alt{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;border-top:1px solid rgba(255,255,255,0.1);padding-top:6px}
   .sb{background:none;border:none;color:#a5b4fc;font-size:12px;padding:0;font-weight:bold}
@@ -37,13 +40,13 @@
   #kamModal{flex-direction:column;justify-content:center;align-items:center;padding:15px;z-index:95}
   .menuIc{width:280px;max-width:85vw;height:100%;background:#1e1b4b;border-right:1px solid #312e81;padding:12px;display:flex;flex-direction:column;gap:8px}
   .kartItem{background:#0f172a;padding:8px 10px;border-radius:10px;font-size:12px;border:1px solid #312e81}
-  #sesModal{display:none;position:fixed;inset:0;background:radial-gradient(circle,#1e1b4b 0%,#090d16 85%);z-index:99;flex-direction:column;justify-content:space-between;align-items:center;padding:25px 15px;text-align:center}
-  .portreKutu{position:relative;width:210px;height:210px;border-radius:50%;padding:5px;background:linear-gradient(135deg,#6366f1,#ec4899);box-shadow:0 0 35px rgba(99,102,241,0.5);transition:transform 0.15s ease-out}
+  #sesModal{display:none;position:fixed;inset:0;background:radial-gradient(circle,#1e1b4b 0%,#090d16 85%);z-index:99;flex-direction:column;justify-content:space-between;align-items:center;padding:22px 15px;text-align:center}
+  .portreKutu{position:relative;width:190px;height:190px;border-radius:50%;padding:5px;background:linear-gradient(135deg,#6366f1,#ec4899);box-shadow:0 0 35px rgba(99,102,241,0.5);transition:transform 0.15s ease-out}
   .portreKutu img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #0f172a}
   .konusmaEfekt{animation:nefes 0.45s infinite alternate;box-shadow:0 0 60px rgba(16,185,129,0.9)}
   .dinlemeEfekt{box-shadow:0 0 55px rgba(59,130,246,0.95);transform:scale(1.04)}
   @keyframes nefes{from{transform:scale(1)}to{transform:scale(1.06)}}
-  #altyaziPanel{width:100%;max-width:440px;background:rgba(15,23,42,0.92);border:1px solid #4338ca;border-radius:16px;padding:12px 14px;min-height:95px;max-height:175px;overflow-y:auto;text-align:left;font-size:14px;line-height:1.5;color:#f8fafc;box-shadow:0 8px 25px rgba(0,0,0,0.6)}
+  #altyaziPanel{width:100%;max-width:440px;background:rgba(15,23,42,0.94);border:1px solid #4338ca;border-radius:16px;padding:12px 14px;min-height:110px;max-height:210px;overflow-y:auto;text-align:left;font-size:14px;line-height:1.5;color:#f8fafc;box-shadow:0 8px 25px rgba(0,0,0,0.6)}
   .kapat{background:#dc2626;color:#fff;border:none;padding:13px 38px;border-radius:30px;font-size:16px;font-weight:bold}
 </style>
 </head>
@@ -117,8 +120,9 @@
     <div id="sesDurum" style="margin-top:14px;font-size:15px;font-weight:bold;color:#34d399">Seni Dinliyorum...</div>
   </div>
   <div id="altyaziPanel">
-    <div style="font-size:11px;color:#818cf8;font-weight:bold;margin-bottom:4px">📝 Canlı Yazım & Çeviri:</div>
-    <div id="sesAlt">Merhaba! "Ders almak istiyorum" diyerek seviye seçip başlayabilirsin...</div>
+    <div style="font-size:11px;color:#818cf8;font-weight:bold;margin-bottom:4px">📝 Canlı Yazım & Seçim:</div>
+    <div id="sesAlt">Merhaba! "Ders almak istiyorum" diyerek dil ve seviye seçebilirsin...</div>
+    <div id="canliSecimKutusu" class="secimGrid"></div>
   </div>
   <button class="kapat" onclick="sesKapat()">✖ Dersi Bitir</button>
 </div>
@@ -195,7 +199,7 @@ async function kartSil(idx){
 }
 function sohbetTemizle(){
   gecmisListe=[];
-  document.getElementById("chat").innerHTML='<div class="msg a">Merhaba! Ben <b>BİLGE</b>. 7 dilde okul müfredatı sırasıyla dil eğitimi, konu anlatımı ve soru çözümü için hazırım. Başlamak için üstten hedef dilini seçip <b>"Ders almak istiyorum"</b> diyebilirsin!</div>';
+  document.getElementById("chat").innerHTML='<div class="msg a">Merhaba! Ben <b>BİLGE</b>. 7 dilde okul müfredatı sırasıyla dil eğitimi, konu anlatımı ve soru çözümü için hazırım. Başlamak için <b>"Ders almak istiyorum"</b> yazabilir veya söyleyebilirsin!</div>';
   document.getElementById("yanMenu").style.display="none";
 }
 sohbetTemizle();
@@ -221,6 +225,67 @@ function fotoCek(){
   document.getElementById("dBilgi").innerText="Soru Fotoğrafı";document.getElementById("oniz").style.display="flex";
   kameraKapat();
 }
+const DILLER_LISTE=[
+  ["İngilizce","🇬🇧 İngilizce"],
+  ["Almanca","🇩🇪 Almanca"],
+  ["Arapça","🇸🇦 Arapça"],
+  ["Rusça","🇷🇺 Rusça"],
+  ["Fransızca","🇫🇷 Fransızca"],
+  ["İspanyolca","🇪🇸 İspanyolca"],
+  ["Türkçe","🇹🇷 Türkçe"]
+];
+
+const SEVIYELER_LISTE=[
+  ["Başlangıç","🟢 Başlangıç (Temel Gramer)"],
+  ["Orta","🟡 Orta (Cümle & Diyalog)"],
+  ["İleri","🔴 İleri (Akıcı Konuşma)"]
+];
+
+function secimEkraniGoster(tip){
+  let soru=(tip==="dil")?"Hangi dil için ders almak istersiniz?":"Harika! Şimdi hangi seviyeden başlayalım?";
+  let liste=(tip==="dil")?DILLER_LISTE:SEVIYELER_LISTE;
+  let c=document.getElementById("chat"),d=document.createElement("div");d.className="msg a";
+  d.innerHTML="<div><b>"+soru+"</b></div>";
+  let grid=document.createElement("div");grid.className="secimGrid";
+  liste.forEach(item=>{
+    let b=document.createElement("button");b.className="secimBtn";b.innerText=item[1];
+    b.onclick=()=>{(tip==="dil")?dilSecildi(item[0]):seviyeBaslat(item[0]);};
+    grid.appendChild(b);
+  });
+  d.appendChild(grid);c.appendChild(d);c.scrollTop=c.scrollHeight;
+
+  let canliKutu=document.getElementById("canliSecimKutusu");
+  if(canliKutu){
+    canliKutu.innerHTML="";
+    liste.forEach(item=>{
+      let b=document.createElement("button");b.className="secimBtn";b.innerText=item[1];
+      b.onclick=()=>{(tip==="dil")?dilSecildi(item[0]):seviyeBaslat(item[0]);};
+      canliKutu.appendChild(b);
+    });
+  }
+  if(canli){
+    document.getElementById("sesAlt").innerHTML="<b>"+soru+"</b>";
+    sesOku(soru);
+  }
+}
+
+function dilSecildi(secilenDil){
+  document.getElementById("dilSec").value=secilenDil;
+  hocaGuncelle();
+  balonEkle("u",secilenDil+" dersi almak istiyorum.","");
+  secimEkraniGoster("seviye");
+}
+
+function seviyeBaslat(sev){
+  document.getElementById("seviyeSec").value=sev;
+  hocaGuncelle();
+  let canliKutu=document.getElementById("canliSecimKutusu");
+  if(canliKutu)canliKutu.innerHTML="";
+  let dil=document.getElementById("dilSec").value;
+  document.getElementById("m").value=dil+" dilinde "+sev+" seviyesinden okul müfredatıyla ilk derse başlayalım.";
+  gonder(canli);
+}
+
 function dSec(id){
   let i=document.getElementById(id);if(!i.files.length)return;let f=i.files[0],r=new FileReader();
   if(f.type.startsWith("image/")){r.onload=e=>{dosya={ad:f.name,tur:f.type,veri:e.target.result.split(",")[1],tam:e.target.result};document.getElementById("onizImg").src=e.target.result;document.getElementById("onizImg").style.display="block";document.getElementById("dBilgi").innerText=f.name;document.getElementById("oniz").style.display="flex";};r.readAsDataURL(f);}
@@ -231,8 +296,9 @@ function sesDurdur(){let a=document.getElementById("oyn");if(!a.paused){a.pause(
 
 function sesAc(){
   canli=true;hocaGuncelle();
+  document.getElementById("canliSecimKutusu").innerHTML="";
   document.getElementById("sesModal").style.display="flex";
-  document.getElementById("sesAlt").innerText='Merhaba! "Ders almak istiyorum" diyerek seviye seçip başlayabilirsin...';
+  document.getElementById("sesAlt").innerText='Merhaba! "Ders almak istiyorum" diyerek dil ve seviye seçebilirsin...';
   canliDinle();
 }
 function sesKapat(){
@@ -298,12 +364,6 @@ function bicimle(t){
   let temiz=t.replace(/\[\/?DIL\]/g,"").replace(/\[SEVIYE_SEC\]/g,"");
   return temiz.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\*\*(.*?)\*\*/g,'<b>$1</b>');
 }
-function seviyeBaslat(sev){
-  document.getElementById("seviyeSec").value=sev;
-  hocaGuncelle();
-  document.getElementById("m").value=sev+" seviyesinden okul müfredatıyla ilk derse başlayalım.";
-  gonder(canli);
-}
 function balonEkle(rol,metin,bilgi,tamUrl){
   let c=document.getElementById("chat"),d=document.createElement("div");d.className="msg "+rol;
   let yazi=document.createElement("div");d.appendChild(yazi);
@@ -311,10 +371,9 @@ function balonEkle(rol,metin,bilgi,tamUrl){
   if(rol==="u"){yazi.innerText=metin;c.appendChild(d);c.scrollTop=c.scrollHeight;return;}
   yazi.innerHTML=bicimle(metin);
   if(metin.includes("[SEVIYE_SEC]")){
-    let kutu=document.createElement("div");kutu.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px";
-    [["Başlangıç","🟢 Başlangıç (Temel Gramer)"],["Orta","🟡 Orta (Cümle & Diyalog)"],["İleri","🔴 İleri (Akıcı Konuşma)"]].forEach(s=>{
-      let b=document.createElement("button");b.className="btn";b.style.cssText="font-size:12px;padding:7px 10px;background:#312e81;border:1px solid #818cf8";
-      b.innerText=s[1];b.onclick=()=>seviyeBaslat(s[0]);kutu.appendChild(b);
+    let kutu=document.createElement("div");kutu.className="secimGrid";
+    SEVIYELER_LISTE.forEach(s=>{
+      let b=document.createElement("button");b.className="secimBtn";b.innerText=s[1];b.onclick=()=>seviyeBaslat(s[0]);kutu.appendChild(b);
     });
     d.appendChild(kutu);
   }
@@ -326,7 +385,16 @@ function balonEkle(rol,metin,bilgi,tamUrl){
 async function gonder(sesliMi){
   let inp=document.getElementById("m"),istek=inp.value.trim();
   if((!istek&&!dosya)||isleniyor)return;
-  isleniyor=true;inp.value="";
+  inp.value="";
+  let kucuk=istek.toLowerCase();
+  if(!dosya && (kucuk.includes("ders almak istiyorum") || kucuk==="ders" || kucuk.includes("derse başlayalım"))){
+    balonEkle("u",istek,"");
+    secimEkraniGoster("dil");
+    return;
+  }
+  isleniyor=true;
+  let canliKutu=document.getElementById("canliSecimKutusu");
+  if(canliKutu)canliKutu.innerHTML="";
   let tamUrl=dosya&&dosya.tam?dosya.tam:null;
   balonEkle("u",istek||(dosya?dosya.ad:""),"",tamUrl);
   gecmisListe.push("Öğrenci: "+(istek||dosya.ad));
