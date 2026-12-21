@@ -55,8 +55,8 @@
   </div>
   <div class="ustSatir">
     <select id="dilSec" onchange="dilDegisti()" style="flex:1">
-      <option value="İngilizce" selected>🇬🇧 İngilizce</option>
-      <option value="Türkçe">🇹🇷 Türkçe</option>
+      <option value="Türkçe" selected>🇹🇷 Türkçe</option>
+      <option value="İngilizce">🇬🇧 İngilizce</option>
       <option value="Almanca">🇩🇪 Almanca</option>
       <option value="Arapça">🇸🇦 Arapça</option>
       <option value="Rusça">🇷🇺 Rusça</option>
@@ -102,13 +102,13 @@
   <button class="btn ek" onclick="kameraAc()">📷</button>
   <button class="btn ek" onclick="document.getElementById('dInp').click()">📎</button>
   <button class="btn mic" id="micBtn" onclick="tekDinle()">🎤</button>
-  <input type="text" id="m" placeholder="Yaz veya mikrofonla konuş..." onkeypress="if(event.key==='Enter') gonder(false)">
+  <input type="text" id="m" placeholder="Türkçe yaz veya konuş..." onkeypress="if(event.key==='Enter') gonder(false)">
   <button class="btn" onclick="gonder(false)">Gönder</button>
 </div>
 <div id="sesModal">
   <div>
     <div style="font-size:20px;font-weight:bold;color:#a5b4fc" id="sesKim">Asena Hoca</div>
-    <div style="font-size:12px;color:#94a3b8;margin-top:2px" id="sesDilBilgi">🇬🇧 İngilizce • Başlangıç Seviyesi</div>
+    <div style="font-size:12px;color:#94a3b8;margin-top:2px" id="sesDilBilgi">🇹🇷 Türkçe • Başlangıç Seviyesi</div>
   </div>
   <div style="display:flex;flex-direction:column;align-items:center">
     <div class="portreKutu" id="hocaCerceve">
@@ -118,7 +118,7 @@
   </div>
   <div id="altyaziPanel">
     <div style="font-size:11px;color:#818cf8;font-weight:bold;margin-bottom:4px">📝 Canlı Yazım & Çeviri:</div>
-    <div id="sesAlt">Merhaba! Konuşmaya başlayabilirsin...</div>
+    <div id="sesAlt">Merhaba! Türkçe konuşarak benden çeviri veya ders isteyebilirsin...</div>
   </div>
   <button class="kapat" onclick="sesKapat()">✖ Dersi Bitir</button>
 </div>
@@ -242,7 +242,7 @@ function sesDurdur(){let a=document.getElementById("oyn");if(!a.paused){a.pause(
 function sesAc(){
   canli=true;hocaGuncelle();
   document.getElementById("sesModal").style.display="flex";
-  document.getElementById("sesAlt").innerText="Merhaba! Dinliyorum, konuşmaya başlayabilirsin...";
+  document.getElementById("sesAlt").innerText="Merhaba! Türkçe konuşarak benden çeviri veya ders isteyebilirsin...";
   canliDinle();
 }
 function sesKapat(){
@@ -255,8 +255,7 @@ function canliDinle(){
   let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){document.getElementById("sesDurum").innerText="Ses motoru desteklenmiyor";return;}
   if(rec){try{rec.abort();}catch(e){}}
-  let dil=document.getElementById("dilSec").value;
-  let r=new SR();rec=r;r.lang=(aktifMod==="dil")?(DIL_KODLARI[dil]||"en-US"):"tr-TR";r.interimResults=true;r.continuous=false;
+  let r=new SR();rec=r;r.lang="tr-TR";r.interimResults=true;r.continuous=false;
   let yakalanan="";
   document.getElementById("sesDurum").innerText="Seni Dinliyorum...";
   document.getElementById("hocaCerceve").className="portreKutu dinlemeEfekt";
@@ -277,13 +276,12 @@ function tekDinle(){
   let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){alert("Ses tanıma desteklenmiyor.");return;}
   let btn=document.getElementById("micBtn"),inp=document.getElementById("m");
-  let dil=document.getElementById("dilSec").value;
-  let r=new SR();r.lang=(aktifMod==="dil")?(DIL_KODLARI[dil]||"en-US"):"tr-TR";r.interimResults=true;r.continuous=false;
+  let r=new SR();r.lang="tr-TR";r.interimResults=true;r.continuous=false;
   let son="";
-  btn.style.background="#dc2626";inp.placeholder="Dinleniyor, konuşun...";
+  btn.style.background="#dc2626";inp.placeholder="Dinleniyor, Türkçe konuşun...";
   r.onresult=e=>{son=Array.from(e.results).map(x=>x[0].transcript).join("").trim();inp.value=son;};
-  r.onerror=()=>{btn.style.background="#0284c7";inp.placeholder="Yaz veya mikrofonla konuş...";};
-  r.onend=()=>{btn.style.background="#0284c7";inp.placeholder="Yaz veya mikrofonla konuş...";if(son){inp.value=son;gonder(true);}};
+  r.onerror=()=>{btn.style.background="#0284c7";inp.placeholder="Türkçe yaz veya konuş...";};
+  r.onend=()=>{btn.style.background="#0284c7";inp.placeholder="Türkçe yaz veya konuş...";if(son){inp.value=son;gonder(true);}};
   try{r.start();}catch(e){btn.style.background="#0284c7";}
 }
 async function sesOku(t){
