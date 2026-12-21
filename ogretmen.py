@@ -118,6 +118,10 @@ def model_cagir(parcalar):
         except Exception as e:
             hata = e
     raise hata
+GENEL_FORMAT = (
+    'SADECE geçerli JSON döndür, başka hiçbir metin ekleme: '
+    '{"kart_baslik":"","kart_icerik":"","puan_ekle":0,"mesaj":"öğrenciye verilecek net ve eğitici yanıt"}'
+)
 
 def ogret(istek, mod="dil", hedef_dil="Türkçe", seviye="Başlangıç", d_veri=None, d_tur=None, gecmis=""):
     ham_talimat = MOD_TALIMATLARI.get(mod, MOD_TALIMATLARI["dil"])
