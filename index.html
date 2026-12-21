@@ -118,7 +118,7 @@
   </div>
   <div id="altyaziPanel">
     <div style="font-size:11px;color:#818cf8;font-weight:bold;margin-bottom:4px">📝 Canlı Yazım & Çeviri:</div>
-    <div id="sesAlt">Merhaba! Türkçe konuşarak benden çeviri veya ders isteyebilirsin...</div>
+    <div id="sesAlt">Merhaba! "Ders almak istiyorum" diyerek seviye seçip başlayabilirsin...</div>
   </div>
   <button class="kapat" onclick="sesKapat()">✖ Dersi Bitir</button>
 </div>
@@ -129,16 +129,6 @@ let dosya=null,aktifMod="dil",gecmisListe=[],canli=false,isleniyor=false,konusuy
 const HOCA_PORTRELER={
   kadin:"/kadin.jpg",
   erkek:"/erkek.jpg"
-};
-
-const DIL_KODLARI={
-  "Türkçe":"tr-TR",
-  "İngilizce":"en-US",
-  "Almanca":"de-DE",
-  "Arapça":"ar-SA",
-  "Rusça":"ru-RU",
-  "Fransızca":"fr-FR",
-  "İspanyolca":"es-ES"
 };
 
 function hocaGuncelle(){
@@ -161,11 +151,11 @@ setInterval(saatGuncelle,1000);saatGuncelle();
 function dilDegisti(){
   hocaGuncelle();
   let dil=document.getElementById("dilSec").value;
-  balonEkle("a","🌍 Hedef dil **" + dil + "** olarak ayarlandı. Başlangıç seviyesinde günlük kalıplarla pratik yapmaya hazırız!","");
+  balonEkle("a","🌍 Hedef dil **" + dil + "** olarak ayarlandı. Derse başlamak için **\"Ders almak istiyorum\"** yazabilir veya söyleyebilirsin!","");
 }
 
 const MOD_ACIKLAMA={
-  dil:"🗣️ **Dil Pratiği Modu:** Seçtiğin dilde günlük kalıplar, rol yapma diyalogları ve telaffuz düzeltmeleriyle pratik yapalım.",
+  dil:"🗣️ **Dil Pratiği Modu:** Okul müfredatı sırasıyla temel gramerden (zamirler, fiiller) başlayıp cümle kurmaya geçelim. Başlamak için **\"Ders almak istiyorum\"** demen yeterli!",
   konu:"🎓 **Konu Anlatımı Modu:** Öğrenmek istediğin herhangi bir konuyu yaz veya söyle; sıfırdan örneklerle anlatayım.",
   soru:"📸 **Soru Çözümü Modu:** Sorunun fotoğrafını çek (📷) veya yaz; adım adım çözüm mantığını öğreteyim.",
   sinav:"📝 **Sözlü Sınav Modu:** Seçtiğin dilde veya konuda sana sorular sorup cevaplarını puanlayayım!"
@@ -205,7 +195,7 @@ async function kartSil(idx){
 }
 function sohbetTemizle(){
   gecmisListe=[];
-  document.getElementById("chat").innerHTML='<div class="msg a">Merhaba! Ben <b>BİLGE</b>. 7 dilde konuşma pratiği, konu anlatımı ve soru çözümü için hazırım. Sağ üstteki <b>📞 Canlı Ders</b> tuşuyla canlı görüntülü-sesli derse geçebilirsin!</div>';
+  document.getElementById("chat").innerHTML='<div class="msg a">Merhaba! Ben <b>BİLGE</b>. 7 dilde okul müfredatı sırasıyla dil eğitimi, konu anlatımı ve soru çözümü için hazırım. Başlamak için üstten hedef dilini seçip <b>"Ders almak istiyorum"</b> diyebilirsin!</div>';
   document.getElementById("yanMenu").style.display="none";
 }
 sohbetTemizle();
@@ -242,7 +232,7 @@ function sesDurdur(){let a=document.getElementById("oyn");if(!a.paused){a.pause(
 function sesAc(){
   canli=true;hocaGuncelle();
   document.getElementById("sesModal").style.display="flex";
-  document.getElementById("sesAlt").innerText="Merhaba! Türkçe konuşarak benden çeviri veya ders isteyebilirsin...";
+  document.getElementById("sesAlt").innerText='Merhaba! "Ders almak istiyorum" diyerek seviye seçip başlayabilirsin...';
   canliDinle();
 }
 function sesKapat(){
@@ -289,7 +279,7 @@ async function sesOku(t){
   let dil=(aktifMod==="dil")?document.getElementById("dilSec").value:"Türkçe";
   let cinsiyet=document.getElementById("cinsiyetSec").value;
   if(canli){
-    document.getElementById("sesDurum").innerText="Hoca Konuşuyor...";
+    document.getElementById("sesDurum").innerText="Hoca Anlatıyor...";
     document.getElementById("hocaCerceve").className="portreKutu konusmaEfekt";
     document.getElementById("sesAlt").innerHTML=bicimle(t);
   }
@@ -305,7 +295,14 @@ async function sesOku(t){
   }catch(e){konusuyor=false;if(canli)canliDinle();}
 }
 function bicimle(t){
-  return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\*\*(.*?)\*\*/g,'<b>$1</b>');
+  let temiz=t.replace(/\[\/?DIL\]/g,"").replace(/\[SEVIYE_SEC\]/g,"");
+  return temiz.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\*\*(.*?)\*\*/g,'<b>$1</b>');
+}
+function seviyeBaslat(sev){
+  document.getElementById("seviyeSec").value=sev;
+  hocaGuncelle();
+  document.getElementById("m").value=sev+" seviyesinden okul müfredatıyla ilk derse başlayalım.";
+  gonder(canli);
 }
 function balonEkle(rol,metin,bilgi,tamUrl){
   let c=document.getElementById("chat"),d=document.createElement("div");d.className="msg "+rol;
@@ -313,6 +310,14 @@ function balonEkle(rol,metin,bilgi,tamUrl){
   if(tamUrl){let ui=document.createElement("img");ui.src=tamUrl;d.appendChild(ui);}
   if(rol==="u"){yazi.innerText=metin;c.appendChild(d);c.scrollTop=c.scrollHeight;return;}
   yazi.innerHTML=bicimle(metin);
+  if(metin.includes("[SEVIYE_SEC]")){
+    let kutu=document.createElement("div");kutu.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px";
+    [["Başlangıç","🟢 Başlangıç (Temel Gramer)"],["Orta","🟡 Orta (Cümle & Diyalog)"],["İleri","🔴 İleri (Akıcı Konuşma)"]].forEach(s=>{
+      let b=document.createElement("button");b.className="btn";b.style.cssText="font-size:12px;padding:7px 10px;background:#312e81;border:1px solid #818cf8";
+      b.innerText=s[1];b.onclick=()=>seviyeBaslat(s[0]);kutu.appendChild(b);
+    });
+    d.appendChild(kutu);
+  }
   if(bilgi){let b=document.createElement("div");b.className="bilgiNot";b.innerText=bilgi;d.appendChild(b);}
   let alt=document.createElement("div");alt.className="alt";
   let oku=document.createElement("button");oku.className="sb";oku.innerText="🔊 Sesli Dinle";oku.onclick=()=>sesOku(metin);
