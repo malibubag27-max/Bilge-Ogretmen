@@ -112,7 +112,7 @@
   </div>
   <div style="display:flex;flex-direction:column;align-items:center">
     <div class="portreKutu" id="hocaCerceve">
-      <img id="hocaFoto" src="" alt="Öğretmen">
+      <img id="hocaFoto" src="/kadin.jpg" alt="Öğretmen">
     </div>
     <div id="sesDurum" style="margin-top:14px;font-size:15px;font-weight:bold;color:#34d399">Seni Dinliyorum...</div>
   </div>
@@ -127,8 +127,8 @@
 let dosya=null,aktifMod="dil",gecmisListe=[],canli=false,isleniyor=false,konusuyor=false,kamStream=null,rec=null;
 
 const HOCA_PORTRELER={
-  kadin:"https://unsplash.com",
-  erkek:"https://unsplash.com"
+  kadin:"/kadin.jpg",
+  erkek:"/erkek.jpg"
 };
 
 const DIL_KODLARI={
@@ -231,10 +231,6 @@ function fotoCek(){
   document.getElementById("dBilgi").innerText="Soru Fotoğrafı";document.getElementById("oniz").style.display="flex";
   kameraKapat();
 }
-HOCA_PORTRELER.kadin="https://unsplash.com";
-HOCA_PORTRELER.erkek="https://unsplash.com";
-hocaGuncelle();
-
 function dSec(id){
   let i=document.getElementById(id);if(!i.files.length)return;let f=i.files[0],r=new FileReader();
   if(f.type.startsWith("image/")){r.onload=e=>{dosya={ad:f.name,tur:f.type,veri:e.target.result.split(",")[1],tam:e.target.result};document.getElementById("onizImg").src=e.target.result;document.getElementById("onizImg").style.display="block";document.getElementById("dBilgi").innerText=f.name;document.getElementById("oniz").style.display="flex";};r.readAsDataURL(f);}
